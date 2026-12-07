@@ -8,6 +8,7 @@
                 <field name="inventory_number"/>
                 <field name="book_id"/>
                 <field name="condition"/>
+                        <field name="publication_year"/>
             </list>
         </field>
     </record>
@@ -22,6 +23,7 @@
                         <field name="book_id"/>
                         <field name="inventory_number"/>
                         <field name="condition"/>
+                        <field name="publication_year"/>
                     </group>
                 </sheet>
             </form>
