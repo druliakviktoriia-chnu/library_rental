@@ -6,10 +6,28 @@
         <field name="arch" type="xml">
             <form>
                 <group>
-                    <field name="loan_id" readonly="1"/>
-                    <field name="condition_on_return"/>
-                    <field name="notes"/>
+                    <group>
+                        <field name="mode" widget="radio"/>
+                        <field name="member_id"
+                               invisible="mode != 'all_member'"
+                               required="mode == 'all_member'"/>
+                    </group>
+                    <group>
+                        <field name="return_date"/>
+                        <field name="total_fine"/>
+                    </group>
                 </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="loan_id"/>
+                        <field name="copy_id"/>
+                        <field name="member_id"/>
+                        <field name="due_date"/>
+                        <field name="condition_on_return"/>
+                        <field name="fine_preview"/>
+                    </list>
+                </field>
+                <field name="notes" placeholder="Примітки"/>
                 <footer>
                     <button name="action_confirm" type="object"
                             string="Підтвердити повернення" class="btn-primary"/>
@@ -24,5 +42,8 @@
         <field name="res_model">library.return.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
+        <field name="binding_model_id" ref="model_library_loan"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('library_rental.group_library_librarian'))]"/>
     </record>
 </odoo>
