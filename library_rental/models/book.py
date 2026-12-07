@@ -26,6 +26,7 @@ class LibraryBook(models.Model):
     author = fields.Char(required=True)
     isbn = fields.Char(string='ISBN')
     publish_year = fields.Char(string='Рік видання', size=4)
+    cover_image = fields.Image(string='Обкладинка', max_width=1024, max_height=1024)
     copy_ids = fields.One2many('library.copy', 'book_id', string='Copies')
 
     @api.constrains('publish_year')

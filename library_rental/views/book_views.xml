@@ -5,6 +5,7 @@
         <field name="model">library.book</field>
         <field name="arch" type="xml">
             <list>
+                <field name="cover_image" widget="image" options="{'size': [40, 40]}" string="Обкладинка"/>
                 <field name="name"/>
                 <field name="author"/>
                 <field name="isbn"/>
@@ -19,6 +20,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <field name="cover_image" widget="image" class="oe_avatar" options="{'preview_image': 'cover_image'}"/>
                     <group>
                         <group>
                             <field name="name"/>
@@ -45,10 +47,34 @@
         </field>
     </record>
 
+    <record id="library_book_view_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <field name="cover_image" widget="image" options="{'size': [90, 120]}"/>
+                            </div>
+                            <div>
+                                <field name="name" class="fw-bold"/>
+                                <div><field name="author"/></div>
+                                <div class="text-muted"><field name="publish_year"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
     <record id="library_book_action" model="ir.actions.act_window">
         <field name="name">Books</field>
         <field name="res_model">library.book</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,form</field>
     </record>
 
     <menuitem id="library_menu_root" name="Library" sequence="10" groups="library_rental.group_library_librarian,library_rental.group_library_reader"/>
